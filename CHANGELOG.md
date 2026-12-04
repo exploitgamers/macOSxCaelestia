@@ -15,6 +15,13 @@ it was published (`vYYYY.MM.DD`) and can be downloaded from the GitHub releases 
 
 ## Unreleased
 
+## v2026.12.04
+
+<!-- auto: rewritten on every publish -->
+- Built for Hyprland 0.57.2-2.1, Qt 6.12.0 and Python 3.14.
+- Package updates: hyprland 0.57.2-1.1 → 0.57.2-2.1, python 3.14.9-2 → 3.14.10-3, qt6-base 6.12.0-5 → 6.12.1-1.1.
+- Nothing changed in the desktop itself; this release only updates packages.
+
 ## v2026.12.03
 
 <!-- auto: rewritten on every publish -->
