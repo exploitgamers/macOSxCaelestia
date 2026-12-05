@@ -53,7 +53,7 @@ Module {
         }
         Property {
             name: "identities"
-            type: "QList<Identity*>"
+            type: "QList<qs::service::polkit::Identity*>"
             read: "identities"
             index: 4
             lineNumber: 48
@@ -62,7 +62,7 @@ Module {
         }
         Property {
             name: "selectedIdentity"
-            type: "Identity"
+            type: "qs::service::polkit::Identity"
             isPointer: true
             bindable: "selectedIdentity"
             read: "default"
@@ -234,7 +234,7 @@ Module {
         }
         Property {
             name: "flow"
-            type: "AuthFlow"
+            type: "qs::service::polkit::AuthFlow"
             isPointer: true
             bindable: "flow"
             read: "default"
@@ -248,5 +248,9 @@ Module {
         Signal { name: "isActiveChanged"; lineNumber: 74 }
         Signal { name: "flowChanged"; lineNumber: 75 }
     }
-    Component { isTypeOpaque: true; name: "QList<Identity*>"; accessSemantics: "value" }
+    Component {
+        isTypeOpaque: true
+        name: "QList<qs::service::polkit::Identity*>"
+        accessSemantics: "value"
+    }
 }

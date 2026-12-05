@@ -1,4 +1,5 @@
 module Quickshell.Services.Mpris
+export 0.1
 linktarget quickshell-service-mprisplugin
 optional plugin quickshell-service-mprisplugin
 classname Quickshell_Services_MprisPlugin

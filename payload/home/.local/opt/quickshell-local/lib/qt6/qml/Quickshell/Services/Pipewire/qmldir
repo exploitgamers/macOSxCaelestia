@@ -1,4 +1,5 @@
 module Quickshell.Services.Pipewire
+export 0.1
 linktarget quickshell-service-pipewireplugin
 optional plugin quickshell-service-pipewireplugin
 classname Quickshell_Services_PipewirePlugin

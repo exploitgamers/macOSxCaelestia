@@ -1,8 +1,8 @@
 diff --git a/hyprbars/barDeco.cpp b/hyprbars/barDeco.cpp
-index e57f77b..a45af34 100644
+index 218b809..a4d00d2 100644
 --- a/hyprbars/barDeco.cpp
 +++ b/hyprbars/barDeco.cpp
-@@ -21,6 +21,9 @@
+@@ -22,6 +22,9 @@
  #include <hyprland/src/animation/AnimationManager.hpp>
  #include <hyprland/src/protocols/LayerShell.hpp>
  #include <hyprland/src/event/EventBus.hpp>
@@ -12,7 +12,7 @@ index e57f77b..a45af34 100644
  #include <hyprland/src/layout/LayoutManager.hpp>
  #include <hyprland/src/render/OpenGL.hpp>
  #include <hyprland/src/state/MonitorState.hpp>
-@@ -30,6 +33,30 @@
+@@ -31,6 +34,30 @@
  
  #include <climits>
  
@@ -43,7 +43,7 @@ index e57f77b..a45af34 100644
  using namespace Render::GL;
  
  static CHyprColor configColor(Config::INTEGER color) {
-@@ -85,6 +112,11 @@ std::string CHyprBar::getDisplayName() {
+@@ -86,6 +113,11 @@ std::string CHyprBar::getDisplayName() {
      return "Hyprbar";
  }
  
@@ -55,11 +55,13 @@ index e57f77b..a45af34 100644
  bool CHyprBar::inputIsValid() {
      if (!g_pGlobalState->config.enabled->value() || m_hidden)
          return false;
-@@ -105,7 +137,16 @@ bool CHyprBar::inputIsValid() {
+@@ -106,9 +138,16 @@ bool CHyprBar::inputIsValid() {
      auto                    focusState = Desktop::focusState();
      auto                    window     = focusState->window();
  
--    if (WINDOWATCURSOR != m_pWindow && m_pWindow != window)
+-    // The focused window's bar can sit under another window, and a press there
+-    // belongs to that window.
+-    if (WINDOWATCURSOR != m_pWindow && (m_pWindow != window || WINDOWATCURSOR))
 +    // windowAt() pads floating windows by the border grab area, so an upper window's
 +    // padding can cover this bar; it only counts when the pointer is really inside it.
 +    // shortcut: a third window stacked between the two isn't considered; rare with 3+ overlaps.
@@ -73,7 +75,7 @@ index e57f77b..a45af34 100644
          return false;
  
      PHLLS    foundSurface = nullptr;
-@@ -125,6 +166,25 @@ bool CHyprBar::inputIsValid() {
+@@ -128,6 +167,25 @@ bool CHyprBar::inputIsValid() {
  }
  
  void CHyprBar::onMouseButton(Event::SCallbackInfo& info, IPointer::SButtonEvent e) {
@@ -99,7 +101,7 @@ index e57f77b..a45af34 100644
      if (!inputIsValid())
          return;
  
-@@ -133,6 +193,23 @@ void CHyprBar::onMouseButton(Event::SCallbackInfo& info, IPointer::SButtonEvent
+@@ -136,6 +194,23 @@ void CHyprBar::onMouseButton(Event::SCallbackInfo& info, IPointer::SButtonEvent
          return;
      }
  
@@ -123,7 +125,7 @@ index e57f77b..a45af34 100644
      handleDownEvent(info, std::nullopt);
  }
  
-@@ -168,6 +245,20 @@ void CHyprBar::onMouseMove(Vector2D coords) {
+@@ -174,6 +249,20 @@ void CHyprBar::onMouseMove(Vector2D coords) {
          }
      }
  
@@ -144,7 +146,7 @@ index e57f77b..a45af34 100644
      if (!m_bDragPending || m_bTouchEv || !validMapped(m_pWindow) || m_touchId != 0)
          return;
  
-@@ -180,6 +271,7 @@ void CHyprBar::onTouchMove(Event::SCallbackInfo& info, ITouch::SMotionEvent e) {
+@@ -186,6 +275,7 @@ void CHyprBar::onTouchMove(Event::SCallbackInfo& info, ITouch::SMotionEvent e) {
          return;
  
      if (!m_bDraggingThis) {
@@ -152,7 +154,7 @@ index e57f77b..a45af34 100644
          // Initial setup for dragging a window.
          (void)Config::Actions::floatWindow(Config::Actions::eTogglableAction::TOGGLE_ACTION_ENABLE, m_pWindow.lock());
          // Pin it so you can change workspaces while dragging a window
-@@ -190,6 +282,47 @@ void CHyprBar::onTouchMove(Event::SCallbackInfo& info, ITouch::SMotionEvent e) {
+@@ -196,6 +286,47 @@ void CHyprBar::onTouchMove(Event::SCallbackInfo& info, ITouch::SMotionEvent e) {
      }
  }
  
@@ -200,7 +202,7 @@ index e57f77b..a45af34 100644
  void CHyprBar::handleDownEvent(Event::SCallbackInfo& info, std::optional<ITouch::SDownEvent> touchEvent) {
      m_bTouchEv = touchEvent.has_value();
      if (m_bTouchEv)
-@@ -225,6 +358,7 @@ void CHyprBar::handleDownEvent(Event::SCallbackInfo& info, std::optional<ITouch:
+@@ -237,6 +368,7 @@ void CHyprBar::handleDownEvent(Event::SCallbackInfo& info, std::optional<ITouch:
              if (m_bTouchEv)
                  (void)Config::Actions::floatWindow(Config::Actions::eTogglableAction::TOGGLE_ACTION_DISABLE);
              g_layoutManager->endDragTarget();
@@ -208,7 +210,7 @@ index e57f77b..a45af34 100644
              LOG(Log::DEBUG, "[hyprbars] Dragging ended on {:x}", (uintptr_t)PWINDOW.get());
          }
  
-@@ -253,6 +387,7 @@ void CHyprBar::handleDownEvent(Event::SCallbackInfo& info, std::optional<ITouch:
+@@ -265,6 +397,7 @@ void CHyprBar::handleDownEvent(Event::SCallbackInfo& info, std::optional<ITouch:
      if (!ON_DOUBLE_CLICK.empty() &&
          std::chrono::duration_cast<std::chrono::milliseconds>(Time::steadyNow() - m_lastMouseDown).count() < 400 /* Arbitrary delay I found suitable */) {
          Config::Supplementary::executor()->spawn(ON_DOUBLE_CLICK);
@@ -216,19 +218,7 @@ index e57f77b..a45af34 100644
          m_bDragPending = false;
      } else {
          m_lastMouseDown = Time::steadyNow();
-@@ -261,7 +396,10 @@ void CHyprBar::handleDownEvent(Event::SCallbackInfo& info, std::optional<ITouch:
- }
- 
- void CHyprBar::handleUpEvent(Event::SCallbackInfo& info) {
--    if (m_pWindow.lock() != Desktop::focusState()->window())
-+    // A drag this bar started always ends here, focused or not: something taking focus
-+    // mid-drag (a window sliding under the pointer) left it stuck in move mode, and
-+    // macdrag>>0 never came.
-+    if (!m_bDraggingThis && m_pWindow.lock() != Desktop::focusState()->window())
-         return;
- 
-     if (m_bCancelledDown)
-@@ -272,12 +410,17 @@ void CHyprBar::handleUpEvent(Event::SCallbackInfo& info) {
+@@ -314,12 +447,17 @@ void CHyprBar::handleUpEvent(Event::SCallbackInfo& info) {
      if (m_bDraggingThis) {
          g_layoutManager->endDragTarget();
          m_bDraggingThis = false;
@@ -246,7 +236,7 @@ index e57f77b..a45af34 100644
      m_bDragPending = false;
      m_bTouchEv     = false;
      m_touchId      = 0;
-@@ -286,6 +429,7 @@ void CHyprBar::handleUpEvent(Event::SCallbackInfo& info) {
+@@ -328,6 +466,7 @@ void CHyprBar::handleUpEvent(Event::SCallbackInfo& info) {
  void CHyprBar::handleMovement() {
      g_layoutManager->beginDragTarget(m_pWindow.lock()->layoutTarget(), MBIND_MOVE);
      m_bDraggingThis = true;
@@ -254,7 +244,7 @@ index e57f77b..a45af34 100644
      LOG(Log::DEBUG, "[hyprbars] Dragging initiated on {:x}", (uintptr_t)m_pWindow.lock().get());
      return;
  }
-@@ -367,6 +511,10 @@ void CHyprBar::renderBarButtons(Render::CRenderContext& ctx, CBox* barBox, const
+@@ -409,6 +548,10 @@ void CHyprBar::renderBarButtons(Render::CRenderContext& ctx, CBox* barBox, const
      const auto visibleCount    = getVisibleButtonCount(BARBUTTONPADDING, BARPADDING, Vector2D{barBox->w, barBox->h}, scale);
      const bool INVALIDATEICONS = m_bButtonsDirty || m_bWindowSizeChanged;
  
@@ -265,7 +255,7 @@ index e57f77b..a45af34 100644
      int        offset = BARPADDING * scale;
      for (size_t i = 0; i < visibleCount; ++i) {
          auto&      button           = g_pGlobalState->buttons[i];
-@@ -375,8 +523,12 @@ void CHyprBar::renderBarButtons(Render::CRenderContext& ctx, CBox* barBox, const
+@@ -417,8 +560,12 @@ void CHyprBar::renderBarButtons(Render::CRenderContext& ctx, CBox* barBox, const
  
          auto       color = button.bgcol;
  
@@ -279,7 +269,7 @@ index e57f77b..a45af34 100644
              if (INVALIDATEICONS && button.userfg && button.iconTex)
                  button.iconTex = nullptr;
          }
-@@ -387,6 +539,18 @@ void CHyprBar::renderBarButtons(Render::CRenderContext& ctx, CBox* barBox, const
+@@ -429,6 +576,18 @@ void CHyprBar::renderBarButtons(Render::CRenderContext& ctx, CBox* barBox, const
                            scaledButtonSize};
          buttonBox.round();
  
@@ -298,7 +288,7 @@ index e57f77b..a45af34 100644
          g_pHyprOpenGL->renderRect(ctx, buttonBox, color, {.round = sc<int>(std::round(scaledButtonSize / 2.0)), .roundingPower = 2.F});
  
          offset += scaledButtonsPad + scaledButtonSize;
-@@ -427,8 +591,7 @@ void CHyprBar::renderBarButtonsText(Render::CRenderContext& ctx, CBox* barBox, c
+@@ -469,8 +628,7 @@ void CHyprBar::renderBarButtonsText(Render::CRenderContext& ctx, CBox* barBox, c
              // render icon
              auto fgcol = button.userfg ? button.fgcol : (button.bgcol.r + button.bgcol.g + button.bgcol.b < 1) ? CHyprColor(0xFFFFFFFF) : CHyprColor(0xFF000000);
  
@@ -308,7 +298,7 @@ index e57f77b..a45af34 100644
              button.m_fIconScale = scale;
          }
  
-@@ -702,28 +865,34 @@ void CHyprBar::updateRules() {
+@@ -747,28 +905,34 @@ void CHyprBar::updateRules() {
          m_bTitleColorChanged = true;
  }
  
@@ -356,7 +346,7 @@ index e57f77b..a45af34 100644
      }
  }
 diff --git a/hyprbars/barDeco.hpp b/hyprbars/barDeco.hpp
-index d0d54d5..d4801db 100644
+index 5b6a35e..eff9ef0 100644
 --- a/hyprbars/barDeco.hpp
 +++ b/hyprbars/barDeco.hpp
 @@ -68,6 +68,7 @@ class CHyprBar : public IHyprWindowDecoration {
@@ -375,7 +365,7 @@ index d0d54d5..d4801db 100644
  
      bool inputIsValid();
      void onMouseButton(Event::SCallbackInfo& info, IPointer::SButtonEvent e);
-@@ -113,7 +115,13 @@ class CHyprBar : public IHyprWindowDecoration {
+@@ -114,7 +116,13 @@ class CHyprBar : public IHyprWindowDecoration {
      bool                m_bDraggingThis  = false;
      bool                m_bTouchEv       = false;
      bool                m_bDragPending   = false;

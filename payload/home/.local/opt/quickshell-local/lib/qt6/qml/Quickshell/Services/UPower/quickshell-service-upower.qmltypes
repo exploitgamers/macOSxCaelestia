@@ -458,5 +458,4 @@ Module {
         }
         Signal { name: "onBatteryChanged"; lineNumber: 94 }
     }
-    Component { isTypeOpaque: true; name: "UntypedObjectModel"; accessSemantics: "value" }
 }

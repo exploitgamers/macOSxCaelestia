@@ -1,4 +1,5 @@
 module Quickshell.I3
+export 0.1
 linktarget quickshell-i3plugin
 optional plugin quickshell-i3plugin
 classname Quickshell_I3Plugin

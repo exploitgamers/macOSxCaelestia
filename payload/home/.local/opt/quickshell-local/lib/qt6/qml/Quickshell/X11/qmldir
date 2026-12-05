@@ -1,8 +1,11 @@
 module Quickshell.X11
+export 0.1
 linktarget quickshell-x11plugin
 optional plugin quickshell-x11plugin
 classname Quickshell_X11Plugin
 typeinfo quickshell-x11.qmltypes
 depends QtQuick
 prefer :/qt/qml/Quickshell/X11/
+depends Quickshell
+depends Quickshell._Window
 

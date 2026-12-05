@@ -1,4 +1,5 @@
 module Quickshell.Services.UPower
+export 0.1
 linktarget quickshell-service-upowerplugin
 optional plugin quickshell-service-upowerplugin
 classname Quickshell_Services_UPowerPlugin

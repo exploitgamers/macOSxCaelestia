@@ -1,4 +1,5 @@
 module Quickshell.Io
+export 0.1
 linktarget quickshell-ioplugin
 optional plugin quickshell-ioplugin
 classname Quickshell_IoPlugin

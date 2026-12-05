@@ -36,7 +36,7 @@ Module {
         }
         Property {
             name: "state"
-            type: "BluetoothAdapterState::Enum"
+            type: "qs::bluetooth::BluetoothAdapterState::Enum"
             bindable: "bindableState"
             read: "default"
             notify: "stateChanged"
@@ -152,7 +152,7 @@ Module {
             name: "toString"
             type: "QString"
             lineNumber: 35
-            Parameter { name: "state"; type: "BluetoothAdapterState::Enum" }
+            Parameter { name: "state"; type: "qs::bluetooth::BluetoothAdapterState::Enum" }
         }
     }
     Component {
@@ -205,7 +205,7 @@ Module {
         }
         Property {
             name: "state"
-            type: "BluetoothDeviceState::Enum"
+            type: "qs::bluetooth::BluetoothDeviceState::Enum"
             bindable: "bindableState"
             read: "default"
             notify: "stateChanged"
@@ -299,7 +299,7 @@ Module {
         }
         Property {
             name: "adapter"
-            type: "BluetoothAdapter"
+            type: "qs::bluetooth::BluetoothAdapter"
             isPointer: true
             read: "adapter"
             notify: "adapterChanged"
@@ -362,7 +362,7 @@ Module {
             name: "toString"
             type: "QString"
             lineNumber: 32
-            Parameter { name: "state"; type: "BluetoothDeviceState::Enum" }
+            Parameter { name: "state"; type: "qs::bluetooth::BluetoothDeviceState::Enum" }
         }
     }
     Component {
@@ -377,7 +377,7 @@ Module {
         exportMetaObjectRevisions: [0]
         Property {
             name: "defaultAdapter"
-            type: "BluetoothAdapter"
+            type: "qs::bluetooth::BluetoothAdapter"
             isPointer: true
             bindable: "bindableDefaultAdapter"
             read: "default"
@@ -408,5 +408,4 @@ Module {
         }
         Signal { name: "defaultAdapterChanged"; lineNumber: 80 }
     }
-    Component { isTypeOpaque: true; name: "UntypedObjectModel"; accessSemantics: "value" }
 }

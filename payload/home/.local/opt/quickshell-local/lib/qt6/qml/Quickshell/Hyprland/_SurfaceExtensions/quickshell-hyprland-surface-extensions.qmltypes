@@ -47,5 +47,4 @@ Module {
         Method { name: "onWindowPolished"; lineNumber: 76 }
         Method { name: "updateVisibleMask"; lineNumber: 77 }
     }
-    Component { isTypeOpaque: true; name: "PendingRegion"; accessSemantics: "value" }
 }

@@ -150,6 +150,4 @@ Module {
         Signal { name: "activeToplevelChanged"; lineNumber: 179 }
     }
     Component { isTypeOpaque: true; name: "QList<QuickshellScreenInfo*>"; accessSemantics: "value" }
-    Component { isTypeOpaque: true; name: "QuickshellScreenInfo"; accessSemantics: "value" }
-    Component { isTypeOpaque: true; name: "UntypedObjectModel"; accessSemantics: "value" }
 }

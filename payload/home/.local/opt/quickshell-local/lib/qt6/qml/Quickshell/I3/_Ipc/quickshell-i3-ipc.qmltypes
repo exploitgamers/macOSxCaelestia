@@ -55,7 +55,7 @@ Module {
         Signal {
             name: "ipcEvent"
             lineNumber: 55
-            Parameter { name: "event"; type: "I3IpcEvent"; isPointer: true }
+            Parameter { name: "event"; type: "qs::i3::ipc::I3IpcEvent"; isPointer: true }
         }
         Signal { name: "subscriptionsChanged"; lineNumber: 56 }
     }
@@ -123,7 +123,7 @@ Module {
         Signal {
             name: "rawEvent"
             lineNumber: 70
-            Parameter { name: "event"; type: "I3IpcEvent"; isPointer: true }
+            Parameter { name: "event"; type: "qs::i3::ipc::I3IpcEvent"; isPointer: true }
         }
         Signal { name: "connected"; lineNumber: 71 }
         Signal { name: "focusedWorkspaceChanged"; lineNumber: 72 }
@@ -137,21 +137,21 @@ Module {
         Method { name: "refreshWorkspaces"; lineNumber: 43 }
         Method {
             name: "findWorkspaceByName"
-            type: "I3Workspace"
+            type: "qs::i3::ipc::I3Workspace"
             isPointer: true
             lineNumber: 46
             Parameter { name: "name"; type: "QString" }
         }
         Method {
             name: "findMonitorByName"
-            type: "I3Monitor"
+            type: "qs::i3::ipc::I3Monitor"
             isPointer: true
             lineNumber: 49
             Parameter { name: "name"; type: "QString" }
         }
         Method {
             name: "monitorFor"
-            type: "I3Monitor"
+            type: "qs::i3::ipc::I3Monitor"
             isPointer: true
             lineNumber: 52
             Parameter { name: "screen"; type: "QuickshellScreenInfo"; isPointer: true }

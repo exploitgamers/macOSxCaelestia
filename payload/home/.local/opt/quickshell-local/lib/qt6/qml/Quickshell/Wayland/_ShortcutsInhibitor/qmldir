@@ -1,4 +1,5 @@
 module Quickshell.Wayland._ShortcutsInhibitor
+export 0.1
 linktarget quickshell-wayland-shortcuts-inhibitplugin
 optional plugin quickshell-wayland-shortcuts-inhibitplugin
 classname Quickshell_Wayland__ShortcutsInhibitorPlugin

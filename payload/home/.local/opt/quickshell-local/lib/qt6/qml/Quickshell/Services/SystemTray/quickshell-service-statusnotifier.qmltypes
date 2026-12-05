@@ -208,7 +208,6 @@ Module {
             Parameter { name: "relativeY"; type: "int" }
         }
     }
-    Component { isTypeOpaque: true; name: "UntypedObjectModel"; accessSemantics: "value" }
     Component {
         isTypeOpaque: true
         name: "qs::dbus::dbusmenu::DBusMenuHandle"

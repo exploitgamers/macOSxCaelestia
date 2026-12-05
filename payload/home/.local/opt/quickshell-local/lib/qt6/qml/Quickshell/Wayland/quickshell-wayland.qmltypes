@@ -131,5 +131,4 @@ Module {
         Method { name: "onWidthChanged"; lineNumber: 183 }
         Method { name: "onHeightChanged"; lineNumber: 184 }
     }
-    Component { isTypeOpaque: true; name: "QuickshellScreenInfo"; accessSemantics: "value" }
 }

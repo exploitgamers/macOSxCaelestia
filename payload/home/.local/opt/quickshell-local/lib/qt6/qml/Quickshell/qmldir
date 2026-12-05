@@ -1,4 +1,5 @@
 module Quickshell
+export 0.1
 linktarget quickshell-coreplugin
 optional plugin quickshell-coreplugin
 classname QuickshellPlugin

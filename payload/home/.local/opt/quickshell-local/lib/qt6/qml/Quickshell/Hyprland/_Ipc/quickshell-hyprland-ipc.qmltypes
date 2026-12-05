@@ -159,7 +159,7 @@ Module {
         }
         Method {
             name: "monitorFor"
-            type: "HyprlandMonitor"
+            type: "qs::hyprland::ipc::HyprlandMonitor"
             isPointer: true
             lineNumber: 55
             Parameter { name: "screen"; type: "QuickshellScreenInfo"; isPointer: true }
@@ -321,7 +321,7 @@ Module {
         }
         Property {
             name: "handle"
-            type: "HyprlandToplevel"
+            type: "qs::hyprland::ipc::HyprlandToplevel"
             isPointer: true
             read: "hyprlandHandle"
             notify: "hyprlandHandleChanged"
@@ -534,10 +534,5 @@ Module {
         Method { name: "onMonitorDestroyed"; lineNumber: 99 }
         Method { name: "updateUrgent"; lineNumber: 100 }
         Method { name: "activate"; lineNumber: 67 }
-    }
-    Component {
-        isTypeOpaque: true
-        name: "qs::wayland::toplevel::Toplevel"
-        accessSemantics: "value"
     }
 }

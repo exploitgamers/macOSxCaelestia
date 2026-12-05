@@ -20,7 +20,13 @@ hl.env("PATH", os.getenv("HOME") .. "/.local/bin:" .. (os.getenv("PATH") or "/us
 hl.env("XDG_DATA_DIRS", os.getenv("HOME") .. "/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:"
     .. (os.getenv("XDG_DATA_DIRS") or "/usr/local/share:/usr/share"))
 
+-- Chinese typing (fcitx5). GTK uses Wayland's input protocol, so no GTK_IM_MODULE.
+hl.env("XMODIFIERS", "@im=fcitx")
+hl.env("QT_IM_MODULE", "fcitx")
+hl.env("SDL_IM_MODULE", "fcitx")
+
 hl.on("hyprland.start", function()
+    hl.exec_cmd("fcitx5 -d")
     hl.exec_cmd("sleep 1 && qs -c macos -d")
     hl.exec_cmd("rice-usb-notify") -- USB/SD drive notifications (udev events, no polling)
     -- Title bars plugin: loaded once from outside the config (see hypr-titlebars.lua)

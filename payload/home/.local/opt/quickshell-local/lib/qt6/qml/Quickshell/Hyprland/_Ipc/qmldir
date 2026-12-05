@@ -1,4 +1,5 @@
 module Quickshell.Hyprland._Ipc
+export 0.1
 linktarget quickshell-hyprland-ipcplugin
 optional plugin quickshell-hyprland-ipcplugin
 classname Quickshell_Hyprland__IpcPlugin
@@ -6,4 +7,5 @@ typeinfo quickshell-hyprland-ipc.qmltypes
 depends QtQuick
 prefer :/qt/qml/Quickshell/Hyprland/_Ipc/
 depends Quickshell
+depends Quickshell.Wayland._ToplevelManagement
 

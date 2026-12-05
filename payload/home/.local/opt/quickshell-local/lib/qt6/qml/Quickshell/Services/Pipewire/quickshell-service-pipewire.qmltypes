@@ -103,7 +103,7 @@ Module {
         Method {
             name: "onNodeAdded"
             lineNumber: 161
-            Parameter { name: "node"; type: "PwNode"; isPointer: true }
+            Parameter { name: "node"; type: "qs::service::pipewire::PwNode"; isPointer: true }
         }
         Method {
             name: "onNodeRemoved"
@@ -113,7 +113,7 @@ Module {
         Method {
             name: "onLinkAdded"
             lineNumber: 163
-            Parameter { name: "link"; type: "PwLink"; isPointer: true }
+            Parameter { name: "link"; type: "qs::service::pipewire::PwLink"; isPointer: true }
         }
         Method {
             name: "onLinkRemoved"
@@ -123,7 +123,7 @@ Module {
         Method {
             name: "onLinkGroupAdded"
             lineNumber: 165
-            Parameter { name: "group"; type: "PwLinkGroup"; isPointer: true }
+            Parameter { name: "group"; type: "qs::service::pipewire::PwLinkGroup"; isPointer: true }
         }
         Method {
             name: "onLinkGroupRemoved"
@@ -275,7 +275,7 @@ Module {
         }
         Property {
             name: "state"
-            type: "PwLinkState::Enum"
+            type: "qs::service::pipewire::PwLinkState::Enum"
             read: "state"
             notify: "stateChanged"
             index: 3
@@ -503,7 +503,7 @@ Module {
         Method {
             name: "onLinkGroupCreated"
             lineNumber: 202
-            Parameter { name: "linkGroup"; type: "PwLinkGroup"; isPointer: true }
+            Parameter { name: "linkGroup"; type: "qs::service::pipewire::PwLinkGroup"; isPointer: true }
         }
         Method {
             name: "onLinkGroupDestroyed"
@@ -643,7 +643,6 @@ Module {
             Parameter { name: "object"; type: "QObject"; isPointer: true }
         }
     }
-    Component { isTypeOpaque: true; name: "UntypedObjectModel"; accessSemantics: "value" }
     Component {
         isTypeOpaque: true
         name: "qs::service::pipewire::PwNodeType::Flags"

@@ -378,7 +378,7 @@ Module {
         }
         Property {
             name: "adapter"
-            type: "FileViewAdapter"
+            type: "qs::io::FileViewAdapter"
             isPointer: true
             read: "adapter"
             write: "setAdapter"

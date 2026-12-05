@@ -33,7 +33,7 @@ Module {
             name: "toString"
             type: "QString"
             lineNumber: 88
-            Parameter { name: "reason"; type: "ConnectionFailReason::Enum" }
+            Parameter { name: "reason"; type: "qs::network::ConnectionFailReason::Enum" }
         }
     }
     Component {
@@ -62,7 +62,7 @@ Module {
             name: "toString"
             type: "QString"
             lineNumber: 63
-            Parameter { name: "state"; type: "ConnectionState::Enum" }
+            Parameter { name: "state"; type: "qs::network::ConnectionState::Enum" }
         }
     }
     Component {
@@ -85,7 +85,7 @@ Module {
             name: "toString"
             type: "QString"
             lineNumber: 104
-            Parameter { name: "type"; type: "DeviceType::Enum" }
+            Parameter { name: "type"; type: "qs::network::DeviceType::Enum" }
         }
     }
     Component {
@@ -109,7 +109,7 @@ Module {
         }
         Property {
             name: "device"
-            type: "NetworkDevice"
+            type: "qs::network::NetworkDevice"
             isPointer: true
             read: "device"
             index: 1
@@ -119,7 +119,7 @@ Module {
         }
         Property {
             name: "nmSettings"
-            type: "QList<NMSettings*>"
+            type: "QList<qs::network::NMSettings*>"
             bindable: "bindableNmSettings"
             read: "default"
             notify: "nmSettingsChanged"
@@ -149,7 +149,7 @@ Module {
         }
         Property {
             name: "state"
-            type: "ConnectionState::Enum"
+            type: "qs::network::ConnectionState::Enum"
             bindable: "bindableState"
             read: "default"
             notify: "stateChanged"
@@ -170,7 +170,7 @@ Module {
         Signal {
             name: "connectionFailed"
             lineNumber: 80
-            Parameter { name: "reason"; type: "ConnectionFailReason::Enum" }
+            Parameter { name: "reason"; type: "qs::network::ConnectionFailReason::Enum" }
         }
         Signal { name: "nameChanged"; lineNumber: 82 }
         Signal { name: "connectedChanged"; lineNumber: 83 }
@@ -182,7 +182,7 @@ Module {
         Signal {
             name: "requestConnectWithSettings"
             lineNumber: 89
-            Parameter { name: "settings"; type: "NMSettings"; isPointer: true }
+            Parameter { name: "settings"; type: "qs::network::NMSettings"; isPointer: true }
         }
         Signal { name: "requestDisconnect"; lineNumber: 90 }
         Signal { name: "requestForget"; lineNumber: 91 }
@@ -190,7 +190,7 @@ Module {
         Method {
             name: "connectWithSettings"
             lineNumber: 56
-            Parameter { name: "settings"; type: "NMSettings"; isPointer: true }
+            Parameter { name: "settings"; type: "qs::network::NMSettings"; isPointer: true }
         }
         Method { name: "disconnect"; lineNumber: 58 }
         Method { name: "forget"; lineNumber: 60 }
@@ -215,7 +215,7 @@ Module {
             name: "toString"
             type: "QString"
             lineNumber: 45
-            Parameter { name: "type"; type: "NetworkBackendType::Enum" }
+            Parameter { name: "type"; type: "qs::network::NetworkBackendType::Enum" }
         }
     }
     Component {
@@ -238,7 +238,7 @@ Module {
             name: "toString"
             type: "QString"
             lineNumber: 30
-            Parameter { name: "conn"; type: "NetworkConnectivity::Enum" }
+            Parameter { name: "conn"; type: "qs::network::NetworkConnectivity::Enum" }
         }
     }
     Component {
@@ -252,7 +252,7 @@ Module {
         exportMetaObjectRevisions: [0]
         Property {
             name: "type"
-            type: "DeviceType::Enum"
+            type: "qs::network::DeviceType::Enum"
             read: "type"
             index: 0
             lineNumber: 28
@@ -451,7 +451,7 @@ Module {
         }
         Property {
             name: "mode"
-            type: "WifiDeviceMode::Enum"
+            type: "qs::network::WifiDeviceMode::Enum"
             bindable: "bindableMode"
             read: "default"
             notify: "modeChanged"
@@ -486,7 +486,7 @@ Module {
             name: "toString"
             type: "QString"
             lineNumber: 152
-            Parameter { name: "mode"; type: "WifiDeviceMode::Enum" }
+            Parameter { name: "mode"; type: "qs::network::WifiDeviceMode::Enum" }
         }
     }
     Component {
@@ -510,7 +510,7 @@ Module {
         }
         Property {
             name: "security"
-            type: "WifiSecurityType::Enum"
+            type: "qs::network::WifiSecurityType::Enum"
             bindable: "bindableSecurity"
             read: "default"
             notify: "securityChanged"
@@ -564,7 +564,7 @@ Module {
             name: "toString"
             type: "QString"
             lineNumber: 129
-            Parameter { name: "type"; type: "WifiSecurityType::Enum" }
+            Parameter { name: "type"; type: "qs::network::WifiSecurityType::Enum" }
         }
     }
     Component {
@@ -578,7 +578,7 @@ Module {
         exportMetaObjectRevisions: [0]
         Property {
             name: "network"
-            type: "Network"
+            type: "qs::network::Network"
             isPointer: true
             bindable: "bindableNetwork"
             read: "network"
@@ -594,7 +594,7 @@ Module {
             read: "default"
             notify: "linkSpeedChanged"
             index: 1
-            lineNumber: 25
+            lineNumber: 27
             isReadonly: true
         }
         Property {
@@ -604,13 +604,16 @@ Module {
             read: "default"
             notify: "hasLinkChanged"
             index: 2
-            lineNumber: 27
+            lineNumber: 29
             isReadonly: true
         }
-        Signal { name: "networkChanged"; lineNumber: 41 }
-        Signal { name: "linkSpeedChanged"; lineNumber: 42 }
-        Signal { name: "hasLinkChanged"; lineNumber: 43 }
+        Signal { name: "networkChanged"; lineNumber: 43 }
+        Signal { name: "linkSpeedChanged"; lineNumber: 44 }
+        Signal { name: "hasLinkChanged"; lineNumber: 45 }
     }
-    Component { isTypeOpaque: true; name: "QList<NMSettings*>"; accessSemantics: "value" }
-    Component { isTypeOpaque: true; name: "UntypedObjectModel"; accessSemantics: "value" }
+    Component {
+        isTypeOpaque: true
+        name: "QList<qs::network::NMSettings*>"
+        accessSemantics: "value"
+    }
 }

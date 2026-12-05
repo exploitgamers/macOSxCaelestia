@@ -28,7 +28,7 @@ Module {
         exportMetaObjectRevisions: [0]
         Property {
             name: "windowsets"
-            type: "QList<Windowset*>"
+            type: "QList<qs::wm::Windowset*>"
             bindable: "bindableWindowsets"
             read: "default"
             index: 0
@@ -37,7 +37,7 @@ Module {
         }
         Property {
             name: "windowsetProjections"
-            type: "QList<WindowsetProjection*>"
+            type: "QList<qs::wm::WindowsetProjection*>"
             bindable: "bindableWindowsetProjections"
             read: "default"
             index: 1
@@ -46,7 +46,7 @@ Module {
         }
         Method {
             name: "screenProjection"
-            type: "ScreenProjection"
+            type: "qs::wm::ScreenProjection"
             isPointer: true
             lineNumber: 78
             Parameter { name: "screen"; type: "QuickshellScreenInfo"; isPointer: true }
@@ -104,7 +104,7 @@ Module {
         }
         Property {
             name: "projection"
-            type: "WindowsetProjection"
+            type: "qs::wm::WindowsetProjection"
             isPointer: true
             bindable: "bindableProjection"
             read: "default"
@@ -190,7 +190,7 @@ Module {
         Method {
             name: "setProjection"
             lineNumber: 73
-            Parameter { name: "projection"; type: "WindowsetProjection"; isPointer: true }
+            Parameter { name: "projection"; type: "qs::wm::WindowsetProjection"; isPointer: true }
         }
     }
     Component {
@@ -213,7 +213,7 @@ Module {
         }
         Property {
             name: "windowsets"
-            type: "QList<Windowset*>"
+            type: "QList<qs::wm::Windowset*>"
             bindable: "bindableWindowsets"
             read: "default"
             notify: "windowsetsChanged"
@@ -225,7 +225,10 @@ Module {
         Signal { name: "windowsetsChanged"; lineNumber: 153 }
     }
     Component { isTypeOpaque: true; name: "QList<QuickshellScreenInfo*>"; accessSemantics: "value" }
-    Component { isTypeOpaque: true; name: "QList<Windowset*>"; accessSemantics: "value" }
-    Component { isTypeOpaque: true; name: "QList<WindowsetProjection*>"; accessSemantics: "value" }
-    Component { isTypeOpaque: true; name: "QuickshellScreenInfo"; accessSemantics: "value" }
+    Component { isTypeOpaque: true; name: "QList<qs::wm::Windowset*>"; accessSemantics: "value" }
+    Component {
+        isTypeOpaque: true
+        name: "QList<qs::wm::WindowsetProjection*>"
+        accessSemantics: "value"
+    }
 }

@@ -15,6 +15,12 @@ it was published (`vYYYY.MM.DD`) and can be downloaded from the GitHub releases 
 
 ## Unreleased
 
+## v2026.12.05
+
+<!-- auto: rewritten on every publish -->
+- Built for Hyprland 0.57.2-2.1, Qt 6.12.1 and Python 3.14.
+- Updated: App themes and icons; Dock & widgets settings; Hyprland config; Quickshell; Window title bars.
+
 ## v2026.12.04
 
 <!-- auto: rewritten on every publish -->

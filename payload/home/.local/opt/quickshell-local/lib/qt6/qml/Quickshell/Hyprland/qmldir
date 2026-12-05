@@ -1,4 +1,5 @@
 module Quickshell.Hyprland
+export 0.1
 linktarget quickshell-hyprlandplugin
 optional plugin quickshell-hyprlandplugin
 classname Quickshell_HyprlandPlugin
@@ -8,4 +9,5 @@ import Quickshell.Hyprland._FocusGrab
 import Quickshell.Hyprland._GlobalShortcuts
 import Quickshell.Hyprland._SurfaceExtensions
 prefer :/qt/qml/Quickshell/Hyprland/
+depends Quickshell
 

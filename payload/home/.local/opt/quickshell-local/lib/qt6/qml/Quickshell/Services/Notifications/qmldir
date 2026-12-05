@@ -1,4 +1,5 @@
 module Quickshell.Services.Notifications
+export 0.1
 linktarget quickshell-service-notificationsplugin
 optional plugin quickshell-service-notificationsplugin
 classname Quickshell_Services_NotificationsPlugin

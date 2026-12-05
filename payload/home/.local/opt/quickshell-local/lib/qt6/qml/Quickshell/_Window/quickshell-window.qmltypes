@@ -810,8 +810,4 @@ Module {
             Parameter { name: "height"; type: "double" }
         }
     }
-    Component { isTypeOpaque: true; name: "Margins"; accessSemantics: "value" }
-    Component { isTypeOpaque: true; name: "PendingRegion"; accessSemantics: "value" }
-    Component { isTypeOpaque: true; name: "PopupAnchor"; accessSemantics: "value" }
-    Component { isTypeOpaque: true; name: "QuickshellScreenInfo"; accessSemantics: "value" }
 }

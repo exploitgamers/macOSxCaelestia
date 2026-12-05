@@ -1,4 +1,5 @@
 module Quickshell._Window
+export 0.1
 linktarget quickshell-windowplugin
 optional plugin quickshell-windowplugin
 classname Quickshell__WindowPlugin

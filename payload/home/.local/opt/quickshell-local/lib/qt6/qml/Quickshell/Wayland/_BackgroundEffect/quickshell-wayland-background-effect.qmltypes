@@ -37,5 +37,4 @@ Module {
         Method { name: "onWindowPolished"; lineNumber: 67 }
         Method { name: "updateBlurRegion"; lineNumber: 68 }
     }
-    Component { isTypeOpaque: true; name: "PendingRegion"; accessSemantics: "value" }
 }

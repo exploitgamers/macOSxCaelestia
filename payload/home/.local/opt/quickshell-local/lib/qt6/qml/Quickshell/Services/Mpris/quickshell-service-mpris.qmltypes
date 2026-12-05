@@ -526,5 +526,4 @@ Module {
             isPropertyConstant: true
         }
     }
-    Component { isTypeOpaque: true; name: "UntypedObjectModel"; accessSemantics: "value" }
 }
